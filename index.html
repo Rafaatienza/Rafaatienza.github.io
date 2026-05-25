@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — SMR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0c0f;
+    color: #c9d1d9;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+  }
+
+  /* Efecto scanlines sutil */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,100,0.012) 2px, rgba(0,255,100,0.012) 4px);
+    pointer-events: none; z-index: 0;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  .header { margin-bottom: 3.5rem; }
+
+  .prompt-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #3fb950;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .prompt-line .user { color: #58a6ff; }
+  .prompt-line .host { color: #d29922; }
+
+  h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: #e6edf3;
+    line-height: 1.1;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.9em;
+    background: #3fb950;
+    vertical-align: text-bottom;
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: #7d8590;
+    margin-top: 1rem;
+    line-height: 1.8;
+  }
+
+  .subtitle .arrow { color: #3fb950; margin-right: 0.5rem; }
+
+  .social-links {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .social-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #58a6ff;
+    text-decoration: none;
+    border: 1px solid #1f6feb;
+    padding: 4px 12px;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .social-links a:hover { background: #1f6feb22; }
+
+  /* ── SECCIÓN ── */
+  .section { margin-bottom: 2.5rem; }
+
+  .section-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #7d8590;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #21262d;
+  }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 1.4rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent, #3fb950);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover {
+    border-color: #30363d;
+    background: #161b22;
+    transform: translateY(-3px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.85rem;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #58a6ff;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: #7d8590;
+    line-height: 1.55;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tags { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: #7d8590;
+  }
+
+  .tag.green { color: #3fb950; border-color: #238636; }
+  .tag.blue  { color: #58a6ff; border-color: #1f6feb; }
+  .tag.amber { color: #d29922; border-color: #9e6a03; }
+  .tag.red   { color: #f85149; border-color: #da3633; }
+  .tag.purple{ color: #a371f7; border-color: #6e40c9; }
+
+  .arrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: #30363d;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .card:hover .arrow { color: #3fb950; transform: translateX(4px); }
+
+  /* ── ABOUT ── */
+  .about-box {
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-left: 3px solid #3fb950;
+    border-radius: 0 8px 8px 0;
+    padding: 1.25rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #7d8590;
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+  }
+
+  .about-box .line::before { content: '# '; color: #3fb950; }
+
+  /* ── STATUS BAR ── */
+  .status-bar {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #484f58;
+    border-top: 1px solid #21262d;
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .status-bar .ok   { color: #3fb950; }
+  .status-bar .info { color: #58a6ff; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    body { padding: 1.5rem 1rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- CABECERA -->
+  <header class="header">
+    <div class="prompt-line">
+      <span class="user">tu-usuario</span>@<span class="host">github</span>:~$ ls -la ./projects
+    </div>
+    <h1>Mi Portfolio<span class="cursor"></span></h1>
+    <p class="subtitle">
+      <span class="arrow">▶</span>Técnico en Sistemas Microinformáticos y Redes<br>
+      <span class="arrow">▶</span>Proyectos prácticos de redes, sistemas y programación
+    </p>
+    <div class="social-links">
+      <a href="https://github.com/tu-usuario" target="_blank">[ GitHub ]</a>
+      <a href="mailto:tuemail@ejemplo.com">[ Email ]</a>
+      <a href="https://linkedin.com/in/tu-perfil" target="_blank">[ LinkedIn ]</a>
+    </div>
+  </header>
+
+  <!-- SOBRE MÍ -->
+  <div class="about-box">
+    <p class="line">Recién graduado en SMR buscando experiencia práctica.</p>
+    <p class="line">Apasionado de las redes, la administración de sistemas y el desarrollo web.</p>
+    <p class="line">Todos los proyectos están documentados y son reproducibles.</p>
+  </div>
+
+  <!-- SECCIÓN: REDES & SISTEMAS -->
+  <section class="section">
+    <div class="section-header">// redes &amp; sistemas</div>
+    <div class="grid">
+
+      <a href="./proyectos/red-domestica" class="card" style="--accent:#3fb950">
+        <span class="card-icon">🖧</span>
+        <div class="card-title">red-domestica</div>
+        <div class="card-desc">Diseño y configuración de una red doméstica con router, switch y VLAN. Documentación paso a paso con Packet Tracer.</div>
+        <div class="card-footer">
+          <div class="tags">
+            <span class="tag green">Cisco</span>
+            <span class="tag">VLAN</span>
+            <span class="tag">TCP/IP</span>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a href="./proyectos/servidor-linux" class="card" style="--accent:#58a6ff">
+        <span class="card-icon">🐧</span>
+        <div class="card-title">servidor-linux</div>
+        <div class="card-desc">Instalación y configuración de servidor Ubuntu con SSH, Apache y gestión de usuarios. Administración básica del sistema.</div>
+        <div class="card-footer">
+          <div class="tags">
+            <span class="tag blue">Linux</span>
+            <span class="tag">SSH</span>
+            <span class="tag">Apache</span>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a href="./proyectos/active-directory" class="card" style="--accent:#d29922">
+        <span class="card-icon">🪟</span>
+        <div class="card-title">active-directory</div>
+        <div class="card-desc">Montaje de dominio Windows Server con Active Directory, políticas de grupo (GPO) y gestión de usuarios corporativos.</div>
+        <div class="card-footer">
+          <div class="tags">
+            <span class="tag amber">Windows Server</span>
+            <span class="tag">AD</span>
+            <span class="tag">GPO</span>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN: PROGRAMACIÓN & WEB -->
+  <section class="section">
+    <div class="section-header">// programación &amp; web</div>
+    <div class="grid">
+
+      <a href="./proyectos/portfolio-web" class="card" style="--accent:#a371f7">
+        <span class="card-icon">🌐</span>
+        <div class="card-title">portfolio-web</div>
+        <div class="card-desc">Este mismo sitio. HTML, CSS y JS puro. Diseño responsive y accesible sin frameworks. Alojado en GitHub Pages.</div>
+        <div class="card-footer">
+          <div class="tags">
+            <span class="tag purple">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JS</span>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a href="./proyectos/gestion-inventario" class="card" style="--accent:#f85149">
+        <span class="card-icon">📦</span>
+        <div class="card-title">gestion-inventario</div>
+        <div class="card-desc">App web en Python (Flask) para gestionar inventario de hardware. CRUD con base de datos SQLite y panel de administración.</div>
+        <div class="card-footer">
+          <div class="tags">
+            <span class="tag red">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">SQLite</span>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a href="./proyectos/monitor-red" class="card" style="--accent:#3fb950">
+        <span class="card-icon">📡</span>
+        <div class="card-title">monitor-red</div>
+        <div class="card-desc">Script Python que monitoriza dispositivos en red mediante ping y genera alertas. Ideal para infraestructuras pequeñas.</div>
+        <div class="card-footer">
+          <div class="tags">
+            <span class="tag green">Python</span>
+            <span class="tag">ICMP</span>
+            <span class="tag">Bash</span>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- STATUS BAR -->
+  <footer class="status-bar">
+    <span><span class="ok">●</span> 6 proyectos — en construcción</span>
+    <span><span class="info">ℹ</span> GitHub Pages — rama main</span>
+    <span>última actualización: 2025</span>
+  </footer>
+
+</div>
+</body>
+</html>
