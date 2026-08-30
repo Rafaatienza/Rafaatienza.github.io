@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Aniversario | 02.09.2025 — ∞</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1a0b1c 0%, #0d050e 100%);
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Ambient Glow Romántico */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -10%;
+            left: 15%;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.25) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: 10%;
+            right: 10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(217, 70, 239, 0.2) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Fondo de Corazones Flotantes Animados */
+        .floating-hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(244, 63, 94, 0.25);
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .glass-panel {
+            background: rgba(26, 12, 28, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(244, 63, 94, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #fda4af 50%, #e879f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-rose-500 selection:text-white">
+
+    <!-- Ambient Glowing Backgrounds -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Corazones Flotantes de Fondo -->
+    <div class="floating-hearts-bg" id="heartsContainer"></div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between glass-panel rounded-full px-6 py-3">
+            <div class="flex items-center gap-2">
+                <i data-lucide="heart" class="w-5 h-5 text-rose-500 fill-rose-500 animate-pulse"></i>
+                <span class="font-semibold text-sm tracking-wide text-gray-200">NUESTRA HISTORIA</span>
+            </div>
+            <div class="text-xs font-mono text-rose-300 bg-rose-500/15 border border-rose-500/30 px-3 py-1 rounded-full shadow-sm shadow-rose-500/20">
+                02.09.2025 — 02.09.2026 — ∞
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Wrapper -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 pt-32 pb-20">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 mb-6 backdrop-blur-md">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-rose-400"></i>
+                Desde el 2 de Septiembre de 2025 y para siempre
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-serif-title font-bold tracking-tight mb-6 leading-tight">
+                Un año de amor,<br>
+                <span class="gradient-text italic font-normal">infinitos recuerdos.</span>
+            </h1>
+            
+            <p class="max-w-xl mx-auto text-gray-300 text-base md:text-lg leading-relaxed font-light mb-8">
+                El 02/09/2025 comenzó nuestro capítulo favorito. Hoy celebramos nuestro primer año juntos... y todos los que faltan.
+            </p>
+
+            <!-- Contador en Tiempo Real -->
+            <div class="glass-panel p-6 rounded-3xl max-w-2xl mx-auto mb-10 border border-rose-500/30 shadow-lg shadow-rose-500/5">
+                <p class="text-xs uppercase tracking-widest text-rose-400 font-semibold mb-4">Tiempo que llevamos amándonos</p>
+                <div class="grid grid-cols-4 gap-2 text-center" id="countdown">
+                    <div>
+                        <div id="days" class="text-3xl md:text-4xl font-bold text-white">0</div>
+                        <div class="text-[10px] sm:text-xs text-gray-400 uppercase mt-1">Días</div>
+                    </div>
+                    <div>
+                        <div id="hours" class="text-3xl md:text-4xl font-bold gradient-text">0</div>
+                        <div class="text-[10px] sm:text-xs text-gray-400 uppercase mt-1">Horas</div>
+                    </div>
+                    <div>
+                        <div id="minutes" class="text-3xl md:text-4xl font-bold text-white">0</div>
+                        <div class="text-[10px] sm:text-xs text-gray-400 uppercase mt-1">Minutos</div>
+                    </div>
+                    <div>
+                        <div id="seconds" class="text-3xl md:text-4xl font-bold text-rose-400">0</div>
+                        <div class="text-[10px] sm:text-xs text-gray-400 uppercase mt-1">Segundos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reproductor de Canción Especial -->
+        <section class="mb-20">
+            <div class="glass-card rounded-2xl p-4 max-w-md mx-auto flex flex-col gap-3 border border-rose-500/20">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-tr from-rose-500 to-pink-600 flex items-center justify-center shrink-0 shadow-md shadow-rose-500/30">
+                        <i data-lucide="music" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="grow min-w-0">
+                        <h4 class="text-sm font-semibold text-white truncate">Nuestra Canción Especial</h4>
+                        <p class="text-xs text-gray-400 truncate">Hades66mmnf - EMOCIONES</p>
+                    </div>
+                    <button onclick="toggleMusic()" id="musicBtn" class="p-3 bg-rose-500 hover:bg-rose-600 rounded-full text-white transition shadow-md shadow-rose-500/30">
+                        <i data-lucide="play" id="playIcon" class="w-4 h-4 fill-white"></i>
+                    </button>
+                </div>
+
+                <!-- Slider de volumen -->
+                <div class="flex items-center gap-3 pt-2 border-t border-white/5 px-2">
+                    <i data-lucide="volume-2" class="w-4 h-4 text-rose-300 shrink-0"></i>
+                    <input 
+                        type="range" 
+                        min="0" 
+                        max="1" 
+                        step="0.01" 
+                        value="0.5" 
+                        oninput="document.getElementById('bgMusic').volume = this.value"
+                        class="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-rose-500"
+                    >
+                </div>
+
+                <audio id="bgMusic" src="Hades66mmnf - EMOCIONES (OFFICIAL VIDEO).mp3"></audio>
+            </div>
+        </section>
+
+        <!-- Dynamic Photo Carousel -->
+        <section class="mb-24">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl font-serif-title text-white font-semibold">Galería de Recuerdos</h2>
+                    <p class="text-sm text-gray-400">Nuestros momentos favoritos de 2025 a 2026</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="scrollCarousel(-1)" class="p-2.5 rounded-full glass-card hover:bg-rose-500/20 transition text-gray-300">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="scrollCarousel(1)" class="p-2.5 rounded-full glass-card hover:bg-rose-500/20 transition text-gray-300">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pb-4">
+                <div class="snap-center shrink-0 w-[280px] sm:w-[320px] glass-card rounded-3xl overflow-hidden group border border-white/10 hover:border-rose-500/40 transition">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="primer.jpeg" alt="Foto 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full border border-white/10">Septiembre 2025</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-white mb-1">Donde todo empezó</h3>
+                        <p class="text-xs text-gray-400">El día en que nuestras vidas cambiaron.</p>
+                    </div>
+                </div>
+
+                <div class="snap-center shrink-0 w-[280px] sm:w-[320px] glass-card rounded-3xl overflow-hidden group border border-white/10 hover:border-rose-500/40 transition">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="risa.jpeg" alt="Foto 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-white mb-1">Risas infinitas</h3>
+                        <p class="text-xs text-gray-400">Citas inolvidables.</p>
+                    </div>
+                </div>
+
+                <div class="snap-center shrink-0 w-[280px] sm:w-[320px] glass-card rounded-3xl overflow-hidden group border border-white/10 hover:border-rose-500/40 transition">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="aventura.jpeg" alt="Foto 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-white mb-1">Aventuras juntos</h3>
+                        <p class="text-xs text-gray-400">Atardeceres y lugares juntos.</p>
+                    </div>
+                </div>
+
+                <div class="snap-center shrink-0 w-[280px] sm:w-[320px] glass-card rounded-3xl overflow-hidden group border border-rose-500/30 hover:border-rose-500/60 transition">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="WhatsApp Image 2026-08-24 at 15.43.55 (10).jpeg" alt="Foto 4" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-rose-500/90 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full font-medium">02.09.2026</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-white mb-1">Cada vez te amo más.</h3>
+                        <p class="text-xs text-gray-400">El primer año de toda una vida juntos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Player Section -->
+        <section class="mb-24">
+            <div class="mb-6 pt-1">
+                <h2 class="text-2xl font-serif-title text-white font-semibold leading-normal">Nuestro Video</h2>
+                <p class="text-sm text-gray-400">Un resumen en movimiento de nuestro camino juntos</p>
+            </div>
+            
+            <div class="glass-panel rounded-3xl p-2 border border-rose-500/20 overflow-hidden">
+                <div class="relative w-full max-w-[280px] sm:max-w-sm mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-black/60 flex items-center justify-center shadow-lg shadow-rose-500/10 ring-1 ring-white/10">
+                    <video class="w-full h-full object-cover" controls poster="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80">
+                    <source src="video.mp4" type="video/mp4">                        
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Razones por las que te amo -->
+        <section class="mb-24">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl font-serif-title text-white font-semibold">Pequeñas Razones</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl text-center cursor-pointer hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/40 transition group">
+                    <div class="w-12 h-12 bg-rose-500/20 text-rose-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="smile" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-white font-semibold mb-2">Tu Manera de Ser</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">La forma en la que eres conmigo no hay palabras que la describan, siempre siempre estaré agradecido contigo.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center cursor-pointer hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/40 transition group">
+                    <div class="w-12 h-12 bg-purple-500/20 text-purple-300 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-white font-semibold mb-2">Tu Apoyo</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Gracias por estar siempre ahí cuando te necesito, aunque a veces sean momentos dificiles.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center cursor-pointer hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/40 transition group">
+                    <div class="w-12 h-12 bg-pink-500/20 text-pink-300 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-white font-semibold mb-2">Día a Día</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Gracias porque hacer cualquier tontería contigo se vuelve inolvidable y me creas una gran sonrisa que me alegra el día. Te amo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carta de Amor -->
+        <section class="mb-20">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden border border-rose-500/30">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-rose-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                        <i data-lucide="mail-open" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-2xl font-serif-title text-white font-semibold">Para ti, en nuestro primer aniversario</h2>
+                </div>
+
+                <div class="space-y-4 text-gray-200 text-base md:text-lg leading-relaxed font-light">
+                    <p>
+                        Ya es nuestro primer año juntos... y todavía me acuerdo de aquel 28 de julio, en ese cumpleaños, sin tener ni idea de que acababa de conocer a la persona con la que iba a querer estar durante toda mi vida. 
+                    </p>
+                    <p>
+                        Y luego llegó el 2 de septiembre. Me acuerdo perfectamente de ese día, de los nervios, de no saber muy bien qué decir pero teniéndolo clarísimo por dentro. Desde ahí no hemos parado.
+                    </p>
+                    <p>
+                        Ha sido un año de todo un poco: de risas tontas que no venían a cuento, de discusiones que a los cinco minutos ya se nos habían olvidado, de días en los que no teníamos ni un plan pero estar juntos ya era suficiente, y de otros días complicados en los que lo único que quería era que estuvieras ahí. Y estuviste.
+                    </p>
+                    <p>
+                        He aprendido un montón contigo. A tener más paciencia, a hablar las cosas en vez de callármelas, a disfrutar de lo tonto y lo simple: un mensaje tonto en mitad del día, quedarnos hablando hasta tarde sin darnos cuenta de la hora, reírnos de cosas que solo entendemos nosotros dos.
+                    </p>
+                    <p>
+                        No ha sido un año perfecto, porque ningún año real lo es, pero ha sido real, ha sido nuestro. Nos hemos equivocado, hemos hablado, hemos vuelto a elegirnos, y eso para mí dice mucho de lo que esto es.
+                    </p>
+                    <p>
+                        Quiero que sigamos así. Más planes tontos, más tonterías, más días normales que contigo dejan de ser normales. Quiero seguir siendo tu persona, la que está ahí en lo bueno y en lo no tan bueno.
+                    </p>
+                    <p>
+                        Gracias por el 28 de julio. Gracias por el 2 de septiembre. Gracias por este año entero. Y gracias sobre todo por quedarte, porque eso es lo que más vale.
+                    </p>
+                    <p>
+                        Esto es solo el principio de algo mucho más grande, y no puedo esperar a seguir escribiéndolo contigo.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
+                    <div class="text-sm text-gray-400">Te amo infinitamente</div>
+                    <div class="font-serif-title text-xl italic gradient-text font-bold">Siempre tuyo, tu bb chiquito con mucho amor ♥</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botón de Sorpresa -->
+        <section class="text-center">
+            <button onclick="triggerSurprise()" 
+                    class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white font-medium text-base shadow-xl shadow-rose-500/30 hover:shadow-rose-500/50 hover:scale-105 active:scale-95 transition-all duration-300">
+                <i data-lucide="gift" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i>
+                <span>Haz clic para celebrar</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 py-8 text-center text-xs text-gray-400">
+        02.09.2025 — 02.09.2026 — ∞ | Creado con <i data-lucide="heart" class="w-3.5 h-3.5 inline text-rose-500 fill-rose-500 mx-1"></i>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Generador de corazones flotantes de fondo
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartIcons = ['♥', '💖', '💕', '✨'];
+        
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDuration = `${8 + Math.random() * 8}s`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heart.style.fontSize = `${14 + Math.random() * 16}px`;
+            heartsContainer.appendChild(heart);
+        }
+
+        // Carrusel
+        function scrollCarousel(direction) {
+            const container = document.getElementById('carousel');
+            container.scrollBy({ left: direction * 340, behavior: 'smooth' });
+        }
+
+        // Confeti y apertura de pestaña
+function triggerSurprise() {
+    // 1. Lanza el confeti en la página actual
+    confetti({
+        particleCount: 140,
+        spread: 90,
+        origin: { y: 0.6 },
+        colors: ['#f43f5e', '#ec4899', '#a855f7', '#fbbf24']
+    });
+
+    // 2. Abre una nueva pestaña vacía
+    const nuevaPestana = window.open('', '_blank');
+
+    // 3. Escribe el mensaje romántico en la nueva pestaña
+    const contenido = `
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>¡Feliz Aniversario! ❤️</title>
+            <script src="https://cdn.tailwindcss.com"><\/script>
+            <style>
+                body {
+                    background: radial-gradient(circle at top, #1a0b1c 0%, #0d050e 100%);
+                    color: #ffffff;
+                    font-family: sans-serif;
+                }
+            </style>
+        </head>
+        <body class="min-h-screen flex items-center justify-center p-4 text-center">
+            <div class="max-w-md p-8 rounded-3xl bg-white/5 border border-rose-500/30 backdrop-blur-md shadow-2xl">
+                <div class="text-5xl mb-4">💖</div>
+                <h1 class="text-3xl font-bold text-rose-400 mb-4">¡Nuestra Historia Continúa!</h1>
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    Gracias por hacer este primer año tan increíble. ¡Por muchos años junto a ti!
+                </p>
+                <div class="text-rose-300 font-medium">Te amo mucho ♥</div>
+            </div>
+        </body>
+        </html>
+    `;
+
+    nuevaPestana.document.write(contenido);
+    nuevaPestana.document.close();
+}
+
+        // Música
+        let isPlaying = false;
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const icon = document.getElementById('playIcon');
+            if (isPlaying) {
+                audio.pause();
+                icon.setAttribute('data-lucide', 'play');
+            } else {
+                audio.play();
+                icon.setAttribute('data-lucide', 'pause');
+            }
+            isPlaying = !isPlaying;
+            lucide.createIcons();
+        }
+
+        // Contador en tiempo real
+        const startDate = new Date('2025-09-02T00:00:00');
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days > 0 ? days : 0;
+            document.getElementById('hours').innerText = hours > 0 ? hours : 0;
+            document.getElementById('minutes').innerText = minutes > 0 ? minutes : 0;
+            document.getElementById('seconds').innerText = seconds > 0 ? seconds : 0;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
